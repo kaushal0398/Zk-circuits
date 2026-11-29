@@ -272,6 +272,18 @@ async function main() {
         { "main.root": patternVector.root },
         { publicOutputs: 0, publicInputs: 1, publicSignals: ["main.root"] },
       );
+      // Every orientation pattern must reject each one-bit direction mutation against its pinned root.
+      for (let index = 0; index < patternVector.pathIndices.length; index += 1) {
+        const flippedPatternPathIndices = patternVector.pathIndices.map((direction, directionIndex) =>
+          directionIndex === index ? 1 - direction : direction);
+        runWitness(
+          "merkle-membership-depth5-" + pattern.name + "-rejects-flipped-direction-" + index,
+          "merkle-membership-depth5",
+          "merkle_membership_depth5",
+          { ...patternInputs, pathIndices: flippedPatternPathIndices.map(String) },
+          false,
+        );
+      }
     }
     if (seenDepth5PatternNames.size !== expectedDepth5PatternNames.length) {
       throw new Error("Depth-5 Merkle orientation vectors are missing a required path pattern");
