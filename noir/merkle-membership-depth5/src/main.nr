@@ -189,3 +189,155 @@ fn rejects_flipped_depth5_fifth_direction() {
         [false, true, false, true, true],
     );
 }
+
+// Each orientation rejects every individually flipped direction bit against its pinned root.
+
+#[test(should_fail)]
+fn rejects_flipped_all_left_depth5_direction_1() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [true, false, false, false, false],
+        20266627731029895434605722127271001318148981508892200764003303242808609458746,
+    );
+}
+
+#[test(should_fail)]
+fn rejects_flipped_all_left_depth5_direction_2() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [false, true, false, false, false],
+        20266627731029895434605722127271001318148981508892200764003303242808609458746,
+    );
+}
+
+#[test(should_fail)]
+fn rejects_flipped_all_left_depth5_direction_3() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [false, false, true, false, false],
+        20266627731029895434605722127271001318148981508892200764003303242808609458746,
+    );
+}
+
+#[test(should_fail)]
+fn rejects_flipped_all_left_depth5_direction_4() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [false, false, false, true, false],
+        20266627731029895434605722127271001318148981508892200764003303242808609458746,
+    );
+}
+
+#[test(should_fail)]
+fn rejects_flipped_all_left_depth5_direction_5() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [false, false, false, false, true],
+        20266627731029895434605722127271001318148981508892200764003303242808609458746,
+    );
+}
+
+#[test(should_fail)]
+fn rejects_flipped_all_right_depth5_direction_1() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [false, true, true, true, true],
+        12312363999759817358778631803733639225586319278652185681614764318050251390748,
+    );
+}
+
+#[test(should_fail)]
+fn rejects_flipped_all_right_depth5_direction_2() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [true, false, true, true, true],
+        12312363999759817358778631803733639225586319278652185681614764318050251390748,
+    );
+}
+
+#[test(should_fail)]
+fn rejects_flipped_all_right_depth5_direction_3() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [true, true, false, true, true],
+        12312363999759817358778631803733639225586319278652185681614764318050251390748,
+    );
+}
+
+#[test(should_fail)]
+fn rejects_flipped_all_right_depth5_direction_4() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [true, true, true, false, true],
+        12312363999759817358778631803733639225586319278652185681614764318050251390748,
+    );
+}
+
+#[test(should_fail)]
+fn rejects_flipped_all_right_depth5_direction_5() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [true, true, true, true, false],
+        12312363999759817358778631803733639225586319278652185681614764318050251390748,
+    );
+}
+
+#[test(should_fail)]
+fn rejects_flipped_reverse_alternating_depth5_direction_1() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [false, false, true, false, true],
+        18393086118516950675671630631502825998540206066147000809771999994493374490136,
+    );
+}
+
+#[test(should_fail)]
+fn rejects_flipped_reverse_alternating_depth5_direction_2() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [true, true, true, false, true],
+        18393086118516950675671630631502825998540206066147000809771999994493374490136,
+    );
+}
+
+#[test(should_fail)]
+fn rejects_flipped_reverse_alternating_depth5_direction_3() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [true, false, false, false, true],
+        18393086118516950675671630631502825998540206066147000809771999994493374490136,
+    );
+}
+
+#[test(should_fail)]
+fn rejects_flipped_reverse_alternating_depth5_direction_4() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [true, false, true, true, true],
+        18393086118516950675671630631502825998540206066147000809771999994493374490136,
+    );
+}
+
+#[test(should_fail)]
+fn rejects_flipped_reverse_alternating_depth5_direction_5() {
+    main(
+        11,
+        [22, 33, 44, 55, 66],
+        [true, false, true, false, false],
+        18393086118516950675671630631502825998540206066147000809771999994493374490136,
+    );
+}
