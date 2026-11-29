@@ -4,6 +4,8 @@ const { tmpdir } = require("node:os");
 const { join, resolve } = require("node:path");
 const { buildPoseidon } = require("circomlibjs");
 const { assertWitnessResult } = require("./witness-result");
+const { circuits: buildCircuits } = require("./compile-all");
+const { assertWitnessCoverage, circuitKey } = require("./witness-coverage");
 const { assertR1csWitnessResult } = require("./r1cs-witness");
 const { assertR1csPublicInterface } = require("./r1cs-info");
 const { assertPublicWitnessOrder, assertWitnessSignals } = require("./witness-symbols");
@@ -13,6 +15,7 @@ const { parseWtns } = require("./wtns-format");
 
 const buildRoot = resolve(tmpdir(), "zk-circuits-build");
 const checkedR1csInterfaces = new Set();
+const witnessedCircuits = new Set();
 const tempRoot = mkdtempSync(join(tmpdir(), "zk-circuits-witness-"));
 const poseidonVectorData = JSON.parse(readFileSync(
   resolve(__dirname, "../../test-vectors/poseidon-bn254.json"),
@@ -84,6 +87,9 @@ function runWitness(name, directory, circuitName, inputs, shouldPass, expectedSi
     console.log(`PASS ${name}-r1cs-constraints`);
   }
   console.log(`PASS ${name}${shouldPass ? "" : " (rejected as expected)"}`);
+  if (shouldPass) {
+    witnessedCircuits.add(circuitKey(directory, circuitName));
+  }
 }
 
 async function main() {
@@ -344,6 +350,8 @@ async function main() {
         pathIndices: flippedPathIndices.map(String),
       }, false);
     }
+    const coveredCircuits = assertWitnessCoverage(buildCircuits, witnessedCircuits);
+    console.log(`PASS successful witness coverage for all ${coveredCircuits.length} compiled Circom circuits`);
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }
