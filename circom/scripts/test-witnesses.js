@@ -284,6 +284,25 @@ async function main() {
           false,
         );
       }
+      // Mutating the leaf or any one sibling must fail against the same pinned pattern root.
+      runWitness(
+        "merkle-membership-depth5-" + pattern.name + "-rejects-tampered-leaf",
+        "merkle-membership-depth5",
+        "merkle_membership_depth5",
+        { ...patternInputs, leaf: (patternVector.leaf + 1n).toString() },
+        false,
+      );
+      for (let index = 0; index < patternVector.pathElements.length; index += 1) {
+        const tamperedPatternPathElements = patternVector.pathElements.map((element, elementIndex) =>
+          elementIndex === index ? (element + 1n).toString() : element.toString());
+        runWitness(
+          "merkle-membership-depth5-" + pattern.name + "-rejects-tampered-sibling-" + index,
+          "merkle-membership-depth5",
+          "merkle_membership_depth5",
+          { ...patternInputs, pathElements: tamperedPatternPathElements },
+          false,
+        );
+      }
     }
     if (seenDepth5PatternNames.size !== expectedDepth5PatternNames.length) {
       throw new Error("Depth-5 Merkle orientation vectors are missing a required path pattern");
