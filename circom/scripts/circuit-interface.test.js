@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const { existsSync, readFileSync, readdirSync } = require("node:fs");
 const { dirname, relative, resolve, sep } = require("node:path");
 const test = require("node:test");
+const { circuits: buildCircuits } = require("./compile-all");
 
 const repositoryRoot = resolve(__dirname, "../..");
 const ignoredDirectories = new Set([".git", "build", "dist", "node_modules", "target"]);
@@ -133,6 +134,19 @@ test("registers every Circom and Noir circuit entrypoint in the interface contra
     registeredNoir,
     discoverNoirEntrypoints(),
     "Every Noir package with src/main.nr must be represented in the public-interface contract",
+  );
+});
+
+
+test("compiles every discovered Circom entrypoint in CI", () => {
+  const compiledCircom = buildCircuits
+    .map(([sourceDirectory, file]) => repositoryPath(resolve(repositoryRoot, "circom", sourceDirectory, file)))
+    .sort();
+
+  assert.deepEqual(
+    compiledCircom,
+    discoverCircomEntrypoints(),
+    "Every Circom source file must be included in the CI compile and witness list",
   );
 });
 
