@@ -24,14 +24,14 @@ function compileAll() {
       "circom2", source, "--prime", "bn128", "--r1cs", "--wasm", "--sym",
       "-l", resolve(root, "node_modules"), "-o", output,
     ], { stdio: "inherit" });
-  
+
     const artifacts = [
       resolve(output, `${circuitName}.r1cs`),
       resolve(output, `${circuitName}.sym`),
       resolve(output, `${circuitName}_js`, `${circuitName}.wasm`),
       resolve(output, `${circuitName}_js`, "generate_witness.js"),
     ];
-  
+
     for (const artifact of artifacts) {
       let metadata;
       try {

@@ -137,7 +137,6 @@ test("registers every Circom and Noir circuit entrypoint in the interface contra
   );
 });
 
-
 test("compiles every discovered Circom entrypoint in CI", () => {
   const compiledCircom = buildCircuits
     .map(([sourceDirectory, file]) => repositoryPath(resolve(repositoryRoot, "circom", sourceDirectory, file)))
