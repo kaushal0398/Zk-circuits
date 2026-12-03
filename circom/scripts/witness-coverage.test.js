@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { assertWitnessCoverage } = require("./witness-coverage");
+const { assertWitnessCoverage, circuitKey } = require("./witness-coverage");
 
 const buildCircuits = [
   ["multiplier", "multiplier.circom", "multiplier", "multiplier"],
@@ -9,35 +9,49 @@ const buildCircuits = [
 ];
 
 const completeCoverage = new Set([
-  "multiplier/multiplier",
-  "range-check/range_check",
-  "merkle-membership/merkle_membership",
+  circuitKey("multiplier", "multiplier"),
+  circuitKey("range-check", "range_check"),
+  circuitKey("merkle-membership", "merkle_membership"),
 ]);
 
 test("requires a successful witness for every compiled Circom circuit", () => {
   assert.deepEqual(assertWitnessCoverage(buildCircuits, completeCoverage), [
-    "merkle-membership/merkle_membership",
-    "multiplier/multiplier",
-    "range-check/range_check",
+    circuitKey("merkle-membership", "merkle_membership"),
+    circuitKey("multiplier", "multiplier"),
+    circuitKey("range-check", "range_check"),
   ]);
+});
+
+test("keeps directory and circuit-name boundaries distinct", () => {
+  const first = circuitKey("alpha/beta", "gamma");
+  const second = circuitKey("alpha", "beta/gamma");
+
+  assert.notEqual(first, second);
+  assert.deepEqual(
+    assertWitnessCoverage([
+      ["first", "first.circom", "alpha/beta", "gamma"],
+      ["second", "second.circom", "alpha", "beta/gamma"],
+    ], new Set([first, second])).length,
+    2,
+  );
 });
 
 test("rejects a compiled circuit without a successful witness", () => {
   const incomplete = new Set(completeCoverage);
-  incomplete.delete("range-check/range_check");
+  incomplete.delete(circuitKey("range-check", "range_check"));
 
   assert.throws(
     () => assertWitnessCoverage(buildCircuits, incomplete),
-    /missing successful witness coverage for: range-check\/range_check/,
+    /missing successful witness coverage/,
   );
 });
 
 test("rejects witness coverage for a circuit absent from the build manifest", () => {
-  const unexpected = new Set([...completeCoverage, "hash-preimage/hash_preimage"]);
+  const unexpected = new Set([...completeCoverage, circuitKey("hash-preimage", "hash_preimage")]);
 
   assert.throws(
     () => assertWitnessCoverage(buildCircuits, unexpected),
-    /unexpected witness coverage for: hash-preimage\/hash_preimage/,
+    /unexpected witness coverage/,
   );
 });
 
