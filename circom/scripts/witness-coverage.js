@@ -13,6 +13,11 @@ function assertWitnessCoverage(circuits, witnessedCircuits) {
   if (!(witnessedCircuits instanceof Set)) {
     throw new TypeError("Circom witness coverage must be a Set");
   }
+  for (const key of witnessedCircuits) {
+    if (typeof key !== "string" || key.length === 0) {
+      throw new TypeError("Circom witness coverage entries must be non-empty circuit keys");
+    }
+  }
 
   const expected = circuits.map((entry, index) => {
     if (!Array.isArray(entry) || entry.length !== 4
