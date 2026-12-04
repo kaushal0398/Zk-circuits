@@ -3,7 +3,7 @@ function circuitKey(directory, circuitName) {
     || typeof circuitName !== "string" || circuitName.length === 0) {
     throw new TypeError("Circom witness circuit directory and name must be non-empty strings");
   }
-  return `${directory}/${circuitName}`;
+  return JSON.stringify([directory, circuitName]);
 }
 
 function assertWitnessCoverage(circuits, witnessedCircuits) {
