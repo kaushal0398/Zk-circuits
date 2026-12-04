@@ -36,6 +36,15 @@ test("keeps directory and circuit-name boundaries distinct", () => {
   );
 });
 
+test("rejects malformed witness coverage identifiers", () => {
+  for (const invalid of [null, undefined, 1, {}, ""]) {
+    assert.throws(
+      () => assertWitnessCoverage(buildCircuits, new Set([invalid])),
+      /witness coverage entries must be non-empty circuit keys/,
+    );
+  }
+});
+
 test("rejects a compiled circuit without a successful witness", () => {
   const incomplete = new Set(completeCoverage);
   incomplete.delete(circuitKey("range-check", "range_check"));
