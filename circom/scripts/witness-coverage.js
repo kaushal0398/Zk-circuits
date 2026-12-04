@@ -6,6 +6,19 @@ function circuitKey(directory, circuitName) {
   return JSON.stringify([directory, circuitName]);
 }
 
+function describeCircuitKey(key) {
+  try {
+    const parsed = JSON.parse(key);
+    if (Array.isArray(parsed) && parsed.length === 2
+      && parsed.every((value) => typeof value === "string")) {
+      return `directory=${JSON.stringify(parsed[0])} circuit=${JSON.stringify(parsed[1])}`;
+    }
+  } catch {
+    // Keep malformed identifiers visible in the validation error.
+  }
+  return `unrecognized key=${JSON.stringify(key)}`;
+}
+
 function assertWitnessCoverage(circuits, witnessedCircuits) {
   if (!Array.isArray(circuits)) {
     throw new TypeError("Circom build manifest must be an array");
@@ -36,10 +49,10 @@ function assertWitnessCoverage(circuits, witnessedCircuits) {
   if (missing.length > 0 || unexpected.length > 0) {
     const details = [];
     if (missing.length > 0) {
-      details.push(`missing successful witness coverage for: ${missing.join(", ")}`);
+      details.push(`missing successful witness coverage for: ${missing.map(describeCircuitKey).join(", ")}`);
     }
     if (unexpected.length > 0) {
-      details.push(`unexpected witness coverage for: ${unexpected.join(", ")}`);
+      details.push(`unexpected witness coverage for: ${unexpected.map(describeCircuitKey).join(", ")}`);
     }
     throw new Error(`Circom witness coverage mismatch: ${details.join("; ")}`);
   }

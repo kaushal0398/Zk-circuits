@@ -45,6 +45,31 @@ test("rejects malformed witness coverage identifiers", () => {
   }
 });
 
+test("reports missing circuits with their original directory and name", () => {
+  const incomplete = new Set(completeCoverage);
+  incomplete.delete(circuitKey("range-check", "range_check"));
+  assert.throws(
+    () => assertWitnessCoverage(buildCircuits, incomplete),
+    /directory="range-check" circuit="range_check"/,
+  );
+});
+
+test("reports unexpected circuits with their original directory and name", () => {
+  const unexpected = new Set([...completeCoverage, circuitKey("hash-preimage", "hash_preimage")]);
+  assert.throws(
+    () => assertWitnessCoverage(buildCircuits, unexpected),
+    /directory="hash-preimage" circuit="hash_preimage"/,
+  );
+});
+
+test("preserves malformed unexpected keys in diagnostics", () => {
+  const unexpected = new Set([...completeCoverage, "not-json"]);
+  assert.throws(
+    () => assertWitnessCoverage(buildCircuits, unexpected),
+    /unrecognized key="not-json"/,
+  );
+});
+
 test("rejects a compiled circuit without a successful witness", () => {
   const incomplete = new Set(completeCoverage);
   incomplete.delete(circuitKey("range-check", "range_check"));
