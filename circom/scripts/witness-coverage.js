@@ -10,7 +10,7 @@ function describeCircuitKey(key) {
   try {
     const parsed = JSON.parse(key);
     if (Array.isArray(parsed) && parsed.length === 2
-      && parsed.every((value) => typeof value === "string")) {
+      && parsed.every((value) => typeof value === "string" && value.length > 0)) {
       return `directory=${JSON.stringify(parsed[0])} circuit=${JSON.stringify(parsed[1])}`;
     }
   } catch {
