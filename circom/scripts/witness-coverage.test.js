@@ -101,3 +101,13 @@ test("rejects malformed build manifests and coverage inputs", () => {
   assert.throws(() => assertWitnessCoverage([["only", "three", "values"]], completeCoverage), /entry 0 must contain four non-empty strings/);
   assert.throws(() => assertWitnessCoverage(buildCircuits, []), /witness coverage must be a Set/);
 });
+
+test("does not describe JSON keys with empty directory or circuit names as valid identifiers", () => {
+  for (const key of ['["","circuit"]', '["directory",""]']) {
+    const unexpected = new Set([...completeCoverage, key]);
+    assert.throws(
+      () => assertWitnessCoverage(buildCircuits, unexpected),
+      (error) => error.message.includes(`unrecognized key=${JSON.stringify(key)}`),
+    );
+  }
+});
