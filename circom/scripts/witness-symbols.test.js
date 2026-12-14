@@ -93,18 +93,18 @@ test("rejects duplicate names in the expected public interface", () => {
 
 test("rejects negative zero witness indices", () => {
   assert.throws(
-    () => parseWitnessSymbols("1,-0,0,main.invalid\\n", 1),
+    () => parseWitnessSymbols("1,-0,0,main.invalid\n", 1),
     /invalid metadata/,
   );
 });
 
 test("accepts canonical zero and simplified-away negative one indices", () => {
   assert.deepEqual(
-    [...parseWitnessSymbols("1,0,0,main.zero\\n", 1)],
+    [...parseWitnessSymbols("1,0,0,main.zero\n", 1)],
     [["main.zero", 0]],
   );
   assert.deepEqual(
-    [...parseWitnessSymbols("1,-1,0,main.removed\\n", 1)],
+    [...parseWitnessSymbols("1,-1,0,main.removed\n", 1)],
     [],
   );
 });
