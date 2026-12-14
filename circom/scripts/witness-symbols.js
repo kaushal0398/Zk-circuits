@@ -21,7 +21,7 @@ function parseWitnessSymbols(content, witnessCount) {
 
     const [signalIdText, witnessIndexText, componentIdText, signalName] = fields;
     if (!/^[1-9][0-9]*$/.test(signalIdText)
-      || !/^-?(0|[1-9][0-9]*)$/.test(witnessIndexText)
+      || !/^(?:-1|0|[1-9][0-9]*)$/.test(witnessIndexText)
       || !/^(0|[1-9][0-9]*)$/.test(componentIdText)
       || !signalName) {
       throw new Error(`Circom symbol line ${lineIndex + 1} contains invalid metadata`);
