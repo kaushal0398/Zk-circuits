@@ -143,6 +143,38 @@ async function main() {
       preimage: preimage.toString(), digest: incrementField(hash),
     }, false);
 
+    const nullifierSecret = 42n;
+    const nullifierContext = 7n;
+    const nullifier = fieldToString(poseidon([nullifierSecret, nullifierContext]));
+    const nullifierInterface = {
+      publicOutputs: 0,
+      publicInputs: 2,
+      publicSignals: ["main.context", "main.nullifier"],
+    };
+    runWitness("nullifier-valid", "nullifier", "nullifier", {
+      secret: nullifierSecret.toString(),
+      context: nullifierContext.toString(),
+      nullifier,
+    }, true, {
+      "main.context": nullifierContext.toString(),
+      "main.nullifier": nullifier,
+    }, nullifierInterface);
+    runWitness("nullifier-rejects-wrong-value", "nullifier", "nullifier", {
+      secret: nullifierSecret.toString(),
+      context: nullifierContext.toString(),
+      nullifier: incrementField(BigInt(nullifier)),
+    }, false);
+    runWitness("nullifier-rejects-cross-context-replay", "nullifier", "nullifier", {
+      secret: nullifierSecret.toString(),
+      context: "8",
+      nullifier,
+    }, false);
+    const otherContextNullifier = fieldToString(poseidon([nullifierSecret, 8n]));
+    if (otherContextNullifier === nullifier) {
+      throw new Error("Context-bound nullifiers must differ across contexts");
+    }
+    console.log("PASS nullifier-context-separation");
+
     const leaf = merkleVector.leaf;
     const pathElements = merkleVector.pathElements;
     const pathIndices = merkleVector.pathIndices;
