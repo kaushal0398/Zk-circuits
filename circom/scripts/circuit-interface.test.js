@@ -28,6 +28,14 @@ const circuits = [
     expectedPublic: ["value"],
   },
   {
+    name: "Context-bound Poseidon nullifier",
+    catalogueTopic: "Context-bound Poseidon nullifier",
+    circom: "circom/nullifier/nullifier.circom",
+    catalogueCircom: "circom/nullifier",
+    noir: "noir/nullifier/src/main.nr",
+    expectedPublic: ["context", "nullifier"],
+  },
+  {
     name: "Poseidon hash preimage",
     catalogueTopic: "Poseidon hash preimage",
     circom: "circom/hash-preimage/hash_preimage.circom",
