@@ -162,7 +162,7 @@ async function main() {
     runWitness("nullifier-rejects-wrong-value", "nullifier", "nullifier", {
       secret: nullifierSecret.toString(),
       context: nullifierContext.toString(),
-      nullifier: incrementField(BigInt(nullifier)),
+      nullifier: (BigInt(nullifier) + 1n).toString(),
     }, false);
     runWitness("nullifier-rejects-cross-context-replay", "nullifier", "nullifier", {
       secret: nullifierSecret.toString(),
