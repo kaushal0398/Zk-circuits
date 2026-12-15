@@ -11,6 +11,7 @@ const circuits = [
   ["merkle-membership", "merkle_membership.circom", "merkle-membership", "merkle_membership"],
   ["merkle-membership", "merkle_membership_depth5.circom", "merkle-membership-depth5", "merkle_membership_depth5"],
   ["hash-preimage", "hash_preimage.circom", "hash-preimage", "hash_preimage"],
+  ["nullifier", "nullifier.circom", "nullifier", "nullifier"],
 ];
 
 function compileAll() {
