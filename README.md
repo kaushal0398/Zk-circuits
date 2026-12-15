@@ -12,7 +12,6 @@ A learning-oriented collection of zero-knowledge circuits implemented in **Noir*
 | Poseidon Merkle membership (depth 5) | `noir/merkle-membership-depth5` | `circom/merkle-membership/merkle_membership_depth5.circom` |
 | Poseidon hash preimage | `noir/hash-preimage` | `circom/hash-preimage` |
 | Context-bound Poseidon nullifier | `noir/nullifier` | `circom/nullifier` |
-| Context-bound Poseidon nullifier | `noir/nullifier` | `circom/nullifier` |
 
 ## Toolchains
 
