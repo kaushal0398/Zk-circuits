@@ -40,3 +40,20 @@ semantics, public-input handling, and verifier integration. Do not use a
 low-entropy secret: the public deterministic hash may permit offline guessing.
 A nullifier prevents repeat use only when the consuming application enforces
 uniqueness for the relevant context.
+
+## Circom counterpart
+
+The matching Circom implementation is in `circom/nullifier/nullifier.circom`.
+It uses circomlib's BN254 `Poseidon(2)` with the same input order:
+private `secret`, then public `context`. Its public interface is ordered
+as `context`, then `nullifier`, matching the Noir package.
+
+The Circom witness suite checks a valid nullifier, rejects an incorrect value,
+and rejects replaying a nullifier under a different context. Run the full suite
+with:
+
+```sh
+cd circom
+npm install
+npm test
+```
